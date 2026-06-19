@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Dashboard de noticias en tiempo real con buscador, filtros por categoría y selector de país, impulsado por GNews."
+    />
+    <title>Pulse · Noticias en tiempo real</title>
+    <link rel="icon" href="download.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Barra superior -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-name">Pulse</span>
+          <span class="brand-sub">Noticias</span>
+        </div>
+
+        <form class="search" id="search-form" role="search">
+          <svg
+            class="search-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Buscar noticias…"
+            aria-label="Buscar noticias"
+            autocomplete="off"
+          />
+          <button type="button" id="search-clear" class="search-clear" aria-label="Limpiar búsqueda" hidden>
+            &times;
+          </button>
+        </form>
+
+        <div class="topbar-actions">
+          <button type="button" id="theme-toggle" class="icon-btn" aria-label="Cambiar modo"></button>
+          <div class="country-select" id="country-select">
+            <button
+              type="button"
+              class="country-trigger"
+              id="country-trigger"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+            >
+              <span class="flag" id="country-flag">🇲🇽</span>
+              <span id="country-label">México</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="chevron">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <ul class="country-menu" id="country-menu" role="listbox" hidden></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categorías -->
+      <nav class="categories" id="categories" aria-label="Categorías"></nav>
+    </header>
+
+    <main class="main">
+      <div class="main-head">
+        <h1 class="page-title" id="page-title">Titulares destacados</h1>
+        <p class="page-meta" id="page-meta">Cargando noticias…</p>
+      </div>
+
+      <section id="status" class="status" hidden></section>
+      <section id="grid" class="grid" aria-live="polite"></section>
+    </main>
+
+    <footer class="footer">
+      <p>Datos por <a href="https://gnews.io" target="_blank" rel="noopener">GNews</a> · Pulse Noticias</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
